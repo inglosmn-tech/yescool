@@ -1,12 +1,15 @@
 {
   "name": "mactroll",
-  "version": "0.1.0",
-  "description": "Consent-based cross-platform prank scene controller and macOS companion",
+  "version": "0.2.0",
+  "description": "Owner-approved local-network prank scene controller and macOS companion",
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
     "dist:win": "electron-builder --win portable --publish never",
     "dist:mac": "electron-builder --mac dmg --publish never"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
   },
   "devDependencies": {
     "electron": "^33.2.1",
@@ -15,21 +18,9 @@
   "build": {
     "appId": "com.inglosmn.mactroll",
     "productName": "MacTroll",
-    "directories": {
-      "output": "release"
-    },
-    "files": [
-      "src/**/*",
-      "package.json"
-    ],
-    "win": {
-      "target": ["portable"],
-      "artifactName": "MacTroll-${version}-Windows.${ext}"
-    },
-    "mac": {
-      "target": ["dmg"],
-      "category": "public.app-category.utilities",
-      "artifactName": "MacTroll-${version}-macOS.${ext}"
-    }
+    "directories": { "output": "release" },
+    "files": ["src/**/*", "package.json"],
+    "win": { "target": ["portable"], "artifactName": "MacTroll-${version}-Windows.${ext}" },
+    "mac": { "target": ["dmg"], "category": "public.app-category.utilities", "artifactName": "MacTroll-${version}-macOS.${ext}" }
   }
 }
