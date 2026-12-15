@@ -5,8 +5,8 @@
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win portable",
-    "dist:mac": "electron-builder --mac dmg"
+    "dist:win": "electron-builder --win portable --publish never",
+    "dist:mac": "electron-builder --mac dmg --publish never"
   },
   "devDependencies": {
     "electron": "^33.2.1",
@@ -23,15 +23,11 @@
       "package.json"
     ],
     "win": {
-      "target": [
-        "portable"
-      ],
+      "target": ["portable"],
       "artifactName": "MacTroll-${version}-Windows.${ext}"
     },
     "mac": {
-      "target": [
-        "dmg"
-      ],
+      "target": ["dmg"],
       "category": "public.app-category.utilities",
       "artifactName": "MacTroll-${version}-macOS.${ext}"
     }
