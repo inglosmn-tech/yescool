@@ -1,7 +1,7 @@
 const {app,BrowserWindow,ipcMain,dialog,shell}=require('electron');
 const os=require('os'),path=require('path'),fs=require('fs'),crypto=require('crypto');
 const WebSocket=require('ws');
-const PORT=47821, MAX_MEDIA=18*1024*1024;
+const PORT=47821, MAX_MEDIA=25*1024*1024;
 let mainWindow,sceneWindow,server,controllerSocket;
 const stateDir=path.join(app.getPath('userData'),'mactroll'),settingsPath=path.join(stateDir,'settings.json');
 function settings(){try{return JSON.parse(fs.readFileSync(settingsPath,'utf8'));}catch{return {pairPin:'250101',trustedToken:'',trustedController:'',stopCode:'250101'};}}
