@@ -25,7 +25,7 @@ jobs:
           path: release/*.exe
           if-no-files-found: error
   macos:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,6 +35,6 @@ jobs:
       - run: npm run dist:mac
       - uses: actions/upload-artifact@v4
         with:
-          name: MacTroll-macOS
+          name: MacTroll-macOS-Intel
           path: release/*.dmg
           if-no-files-found: error
