@@ -6,7 +6,7 @@
   "scripts": {
     "start": "electron .",
     "dist:win": "electron-builder --win portable --publish never",
-    "dist:mac": "electron-builder --mac dmg --publish never"
+    "dist:mac": "electron-builder --mac dmg --x64 --publish never"
   },
   "dependencies": {
     "ws": "^8.18.0"
@@ -18,9 +18,25 @@
   "build": {
     "appId": "com.inglosmn.mactroll",
     "productName": "MacTroll",
-    "directories": { "output": "release" },
-    "files": ["src/**/*", "package.json"],
-    "win": { "target": ["portable"], "artifactName": "MacTroll-${version}-Windows.${ext}" },
-    "mac": { "target": ["dmg"], "category": "public.app-category.utilities", "artifactName": "MacTroll-${version}-macOS.${ext}" }
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "artifactName": "MacTroll-${version}-Windows.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "category": "public.app-category.utilities",
+      "artifactName": "MacTroll-${version}-macOS.${ext}"
+    }
   }
 }
